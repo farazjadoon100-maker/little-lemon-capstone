@@ -1,4 +1,3 @@
-import { describe, expect, test, vi } from 'vitest'
 import { STORAGE_KEY, getBookings, getLatestBooking, saveBooking } from './bookingStorage'
 
 const booking = { date: '2030-01-15', time: '18:00', guests: 2, name: 'Ahmed' }
@@ -32,7 +31,7 @@ describe('bookingStorage', () => {
   })
 
   test('does not crash when localStorage is full or blocked', () => {
-    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    jest.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('QuotaExceededError')
     })
     expect(() => saveBooking(booking)).not.toThrow()

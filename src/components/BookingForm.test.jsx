@@ -1,4 +1,3 @@
-import { describe, expect, test, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import BookingForm from './BookingForm'
@@ -7,8 +6,8 @@ const TODAY = '2030-01-10'
 const TIMES = ['17:00', '18:30', '20:00']
 
 function renderForm(props = {}) {
-  const dispatch = vi.fn()
-  const submitForm = vi.fn(() => true)
+  const dispatch = jest.fn()
+  const submitForm = jest.fn(() => true)
   render(
     <BookingForm
       availableTimes={TIMES}
@@ -165,7 +164,7 @@ describe('BookingForm – submitting', () => {
   })
 
   test('shows an error message if the booking could not be completed', async () => {
-    const { user } = renderForm({ submitForm: vi.fn(() => false) })
+    const { user } = renderForm({ submitForm: jest.fn(() => false) })
     await fillValidForm(user)
 
     await user.click(screen.getByRole('button', { name: /make your reservation/i }))

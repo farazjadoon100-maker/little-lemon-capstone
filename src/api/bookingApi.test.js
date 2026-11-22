@@ -1,4 +1,3 @@
-import { describe, expect, test } from 'vitest'
 import { fetchAPI, submitAPI } from './bookingApi'
 
 describe('fetchAPI', () => {

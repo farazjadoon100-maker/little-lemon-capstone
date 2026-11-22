@@ -1,12 +1,13 @@
-import '@testing-library/jest-dom/vitest'
-import { afterEach, vi } from 'vitest'
-import { cleanup } from '@testing-library/react'
+import '@testing-library/jest-dom'
+import { TextDecoder, TextEncoder } from 'node:util'
+
+// React Router needs these, and Jest's browser-like environment does not include them
+Object.assign(globalThis, { TextDecoder, TextEncoder })
 
 // jsdom does not implement scrolling
-window.scrollTo = vi.fn()
+window.scrollTo = jest.fn()
 
 afterEach(() => {
-  cleanup()
   localStorage.clear()
-  vi.restoreAllMocks()
+  jest.restoreAllMocks()
 })

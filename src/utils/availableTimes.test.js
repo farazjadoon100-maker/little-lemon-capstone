@@ -1,4 +1,3 @@
-import { describe, expect, test } from 'vitest'
 import { fetchAPI } from '../api/bookingApi'
 import { getAvailableTimes, initializeTimes, updateTimes } from './availableTimes'
 import { STORAGE_KEY } from './bookingStorage'

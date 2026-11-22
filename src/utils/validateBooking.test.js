@@ -1,4 +1,3 @@
-import { describe, expect, test } from 'vitest'
 import { validateBooking } from './validateBooking'
 
 const TODAY = '2030-01-10'

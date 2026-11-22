@@ -649,6 +649,11 @@ a {
 }
 
 /* Sidebar panels */
+.booking-aside {
+  display: grid;
+  gap: var(--space-md);
+}
+
 .panel {
   padding: var(--space-lg);
   background: var(--color-light);

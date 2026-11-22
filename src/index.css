@@ -46,6 +46,11 @@
   box-sizing: border-box;
 }
 
+/* Keeps focused fields and anchor targets visible below the sticky header */
+html {
+  scroll-padding-top: 100px;
+}
+
 body {
   margin: 0;
   font-family: var(--font-body);

@@ -6,7 +6,7 @@ function About({ isPage = false }) {
   const Heading = isPage ? 'h1' : 'h2'
 
   return (
-    <section className="section" aria-labelledby="about-heading">
+    <section className="section" aria-label="About us">
       <div className="container about-inner">
         <div>
           <Heading id="about-heading" className="about-title">

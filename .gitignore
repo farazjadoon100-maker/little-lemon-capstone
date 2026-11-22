@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 coverage
+
+# Local helper file used once to restore the commit history
+*.bundle

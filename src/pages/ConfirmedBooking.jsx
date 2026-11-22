@@ -33,9 +33,10 @@ function ConfirmedBooking() {
           ✓
         </div>
         <h1 className="section-title">Your table is booked!</h1>
-        <p>
-          Thank you, {booking.name}. If anything changes, we&apos;ll contact you at{' '}
-          <strong>{booking.email}</strong>.
+        <p>Thank you, {booking.name}. Here are your reservation details.</p>
+        <p className="demo-note" role="note">
+          <strong>Demo project:</strong> this booking is saved only in this browser. It uses the
+          course&apos;s mock API, so no real table has been reserved.
         </p>
 
         <dl className="booking-summary">
@@ -55,7 +56,6 @@ function ConfirmedBooking() {
           )}
         </dl>
 
-        <p>Need to change something? Call us on <a href="tel:+13125550123">(312) 555-0123</a>.</p>
         <Link to="/" className="button">
           Back to home
         </Link>

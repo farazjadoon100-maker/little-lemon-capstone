@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import App from './App'
+import { menu } from './data/menu'
 import { getBookings } from './utils/bookingStorage'
 import { addDays, todayString } from './utils/date'
 
@@ -45,6 +46,30 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: /close menu/i })).toHaveAttribute('aria-expanded', 'true')
   })
 
+  test('menu page lists every dish with its name and price', () => {
+    renderApp('/menu')
+    expect(screen.getByRole('heading', { level: 1, name: /our menu/i })).toBeInTheDocument()
+    menu.forEach((dish) => {
+      expect(screen.getByRole('heading', { level: 3, name: dish.name })).toBeInTheDocument()
+    })
+    expect(screen.getByText('$22.50')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Baklava' })).toBeInTheDocument()
+  })
+
+  test('contact page shows contact details and opening hours', () => {
+    renderApp('/contact')
+    const main = screen.getByRole('main')
+    expect(within(main).getByRole('heading', { level: 1, name: /contact us/i })).toBeInTheDocument()
+    expect(within(main).getByRole('link', { name: '(312) 555-0123' })).toHaveAttribute('href', 'tel:+13125550123')
+    expect(within(main).getByText('Sunday')).toBeInTheDocument()
+  })
+
+  test('footer shows opening hours on every page', () => {
+    renderApp()
+    const footer = screen.getByRole('contentinfo')
+    expect(within(footer).getByRole('heading', { name: /opening hours/i })).toBeInTheDocument()
+  })
+
   test('shows a not found page for unknown addresses', () => {
     renderApp('/does-not-exist')
     expect(screen.getByRole('heading', { name: /page not found/i })).toBeInTheDocument()
@@ -65,6 +90,8 @@ describe('App', () => {
 
     expect(screen.getByRole('heading', { name: /your table is booked/i })).toBeInTheDocument()
     expect(screen.getByText(/thank you, ahmed masood/i)).toBeInTheDocument()
+    // The app must be honest that this is a demo, not a real booking system
+    expect(screen.getByRole('note')).toHaveTextContent(/no real table has been reserved/i)
 
     const saved = getBookings()
     expect(saved).toHaveLength(1)

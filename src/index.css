@@ -110,6 +110,11 @@ a {
   list-style: none;
 }
 
+/* Keeps every card the same width, even when the last row is not full */
+.grid-fill {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--grid-min, 280px)), 1fr));
+}
+
 .section {
   padding: var(--space-xl) 0;
 }
@@ -404,11 +409,6 @@ a {
 
 .card-body p {
   flex: 1;
-}
-
-.card-link {
-  font-weight: 700;
-  color: var(--color-dark);
 }
 
 /* ==========================================================
@@ -725,6 +725,58 @@ a {
 
 .booking-summary dd {
   margin: 0;
+}
+
+/* ==========================================================
+   Menu, contact and opening hours
+   ========================================================== */
+.menu-section {
+  padding: var(--space-lg) 0;
+}
+
+.menu-section .section-title {
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 3px solid var(--color-yellow);
+}
+
+.contact-grid {
+  --grid-min: 240px;
+}
+
+.contact-cta {
+  margin-top: var(--space-lg);
+}
+
+.address-line {
+  display: block;
+}
+
+address {
+  font-style: normal;
+}
+
+.hours-list {
+  margin: 0;
+}
+
+.hours-list div {
+  margin-bottom: var(--space-sm);
+}
+
+.hours-list dt {
+  font-weight: 700;
+}
+
+.hours-list dd {
+  margin: 0;
+}
+
+.demo-note {
+  padding: var(--space-md);
+  border-left: 6px solid var(--color-yellow);
+  border-radius: var(--radius-sm);
+  background: #fff8d6;
 }
 
 /* ==========================================================

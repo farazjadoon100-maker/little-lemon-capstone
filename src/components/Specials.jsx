@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { specials } from '../data/specials'
-import SpecialCard from './SpecialCard'
+import { featuredDishes } from '../data/menu'
+import DishCard from './DishCard'
 
 function Specials() {
   return (
@@ -11,13 +11,13 @@ function Specials() {
             This week&apos;s specials!
           </h2>
           <Link to="/menu" className="button">
-            Online Menu
+            See the full menu
           </Link>
         </div>
         <ul className="grid">
-          {specials.map((special) => (
-            <li key={special.id}>
-              <SpecialCard {...special} />
+          {featuredDishes.map((dish) => (
+            <li key={dish.id}>
+              <DishCard {...dish} />
             </li>
           ))}
         </ul>

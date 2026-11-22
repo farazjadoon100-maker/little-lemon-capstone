@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import logo from '../assets/logo.svg'
 import { navLinks } from '../data/navLinks'
+import { restaurant } from '../data/restaurant'
+import OpeningHours from './OpeningHours'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
@@ -28,32 +30,23 @@ function Footer() {
             <h2 id="footer-contact-heading">Contact</h2>
             <address>
               <p>
-                123 Lemon Street
-                <br />
-                Chicago, IL 60601
+                {restaurant.addressLines.map((line) => (
+                  <span key={line} className="address-line">
+                    {line}
+                  </span>
+                ))}
               </p>
               <p>
-                <a href="tel:+13125550123">(312) 555-0123</a>
+                <a href={restaurant.phoneHref}>{restaurant.phoneDisplay}</a>
                 <br />
-                <a href="mailto:hello@littlelemon.example">hello@littlelemon.example</a>
+                <a href={`mailto:${restaurant.email}`}>{restaurant.email}</a>
               </p>
             </address>
           </section>
 
-          <section aria-labelledby="footer-social-heading">
-            <h2 id="footer-social-heading">Social media</h2>
-            <ul>
-              <li>
-                <a href="https://www.facebook.com" target="_blank" rel="noreferrer">
-                  Facebook<span className="visually-hidden"> (opens in a new tab)</span>
-                </a>
-              </li>
-              <li>
-                <a href="https://www.instagram.com" target="_blank" rel="noreferrer">
-                  Instagram<span className="visually-hidden"> (opens in a new tab)</span>
-                </a>
-              </li>
-            </ul>
+          <section aria-labelledby="footer-hours-heading">
+            <h2 id="footer-hours-heading">Opening hours</h2>
+            <OpeningHours />
           </section>
         </div>
 

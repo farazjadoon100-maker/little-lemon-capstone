@@ -4,7 +4,8 @@ import HomePage from '../pages/HomePage'
 import AboutPage from '../pages/AboutPage'
 import BookingPage from '../pages/BookingPage'
 import ConfirmedBooking from '../pages/ConfirmedBooking'
-import ComingSoonPage from '../pages/ComingSoonPage'
+import MenuPage from '../pages/MenuPage'
+import ContactPage from '../pages/ContactPage'
 import NotFoundPage from '../pages/NotFoundPage'
 import { submitAPI } from '../api/bookingApi'
 import { initializeTimes, updateTimes } from '../utils/availableTimes'
@@ -62,9 +63,8 @@ function Main() {
           }
         />
         <Route path="/confirmed" element={<ConfirmedBooking />} />
-        <Route path="/menu" element={<ComingSoonPage title="Menu" />} />
-        <Route path="/order-online" element={<ComingSoonPage title="Order Online" />} />
-        <Route path="/login" element={<ComingSoonPage title="Login" />} />
+        <Route path="/menu" element={<MenuPage />} />
+        <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </main>

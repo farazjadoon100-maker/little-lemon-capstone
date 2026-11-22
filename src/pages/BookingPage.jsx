@@ -37,7 +37,7 @@ function BookingPage({ availableTimes, dispatch, submitForm }) {
             <section className="panel" aria-labelledby="good-to-know-heading">
               <h2 id="good-to-know-heading">Good to know</h2>
               <ul>
-                <li>Tables are available from 5:00 PM to 11:30 PM.</li>
+                <li>Dinner tables are available from 5:00 PM.</li>
                 <li>Online bookings are for up to {MAX_GUESTS} guests.</li>
                 <li>
                   For larger groups, call <a href="tel:+13125550123">(312) 555-0123</a>.

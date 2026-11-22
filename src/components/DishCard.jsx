@@ -1,6 +1,5 @@
-import { Link } from 'react-router-dom'
-
-function SpecialCard({ name, price, description, image }) {
+// One dish: image, name, price and description. Used on the homepage and the menu page.
+function DishCard({ name, price, description, image }) {
   return (
     <article className="card">
       <img src={image} alt={name} width="600" height="400" loading="lazy" />
@@ -10,12 +9,9 @@ function SpecialCard({ name, price, description, image }) {
           <p className="card-price">{price}</p>
         </div>
         <p>{description}</p>
-        <Link to="/order-online" className="card-link">
-          Order a delivery<span className="visually-hidden"> of {name}</span>
-        </Link>
       </div>
     </article>
   )
 }
 
-export default SpecialCard
+export default DishCard

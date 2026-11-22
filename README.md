@@ -11,6 +11,8 @@ Built as the capstone project for the Meta Front-End Developer course.
 ## Features
 
 - **Homepage**: hero, this week's specials, customer testimonials and an About section
+- **Menu page**: dish cards with names, descriptions and prices, grouped into starters, mains and desserts
+- **Contact page**: address, phone, email and opening hours
 - **Table booking form** with:
   - date, time, number of guests and occasion
   - customer details: name, email, optional phone number and special requests
@@ -30,7 +32,7 @@ Built as the capstone project for the Meta Front-End Developer course.
 - [React 19](https://react.dev/) with hooks (`useState`, `useReducer`, `useEffect`, `useRef`)
 - [React Router](https://reactrouter.com/) for page navigation
 - [Vite](https://vite.dev/) for development and builds
-- [Vitest](https://vitest.dev/) + [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) for unit tests
+- [Jest](https://jestjs.io/) + [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) for unit tests
 - Plain CSS with design tokens (CSS custom properties) and a reusable CSS grid
 
 ---
@@ -48,8 +50,8 @@ Built as the capstone project for the Meta Front-End Developer course.
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/<your-username>/little-lemon.git
-   cd little-lemon
+   git clone https://github.com/<your-username>/little-lemon-capstone.git
+   cd little-lemon-capstone
    ```
 
 2. Install the dependencies:
@@ -85,12 +87,12 @@ Built as the capstone project for the Meta Front-End Developer course.
 npm test
 ```
 
-There are **68 tests in 6 files**:
+There are **71 tests in 6 files**:
 
 | Test file                                 | What it checks                                                                                                             |
 | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | `src/components/BookingForm.test.jsx`     | Labels, HTML5 validation attributes, time options, blur and submit errors, focus handling, valid and failed submissions    |
-| `src/App.test.jsx`                        | Page landmarks, navigation, mobile menu, 404 page, the full booking flow, the confirmation page after a refresh             |
+| `src/App.test.jsx`                        | Page landmarks, navigation, mobile menu, menu and contact pages, 404 page, the full booking flow, the confirmation page after a refresh             |
 | `src/utils/validateBooking.test.js`       | Every validation rule and edge case (past dates, 0 or 11 guests, decimals, invalid email or phone, and more)                |
 | `src/utils/availableTimes.test.js`        | `initializeTimes` and `updateTimes`, removal of booked times and of times that have already passed today                  |
 | `src/utils/bookingStorage.test.js`        | Saving and reading bookings, corrupted data, full or blocked storage                                                       |
@@ -126,6 +128,8 @@ There are **68 tests in 6 files**:
 
 The course provides a mock API script (`fetchAPI` and `submitAPI`). This project includes the same logic as a local module, `src/api/bookingApi.js`, so the app and its tests work offline and do not depend on an external script.
 
+> **This is a demo.** There is no real booking backend. `submitAPI` always accepts the booking, and bookings are saved only in your own browser. The confirmation page says this clearly.
+
 ---
 
 ## Project structure
@@ -135,7 +139,7 @@ src/
 ├── api/          Mock booking API (fetchAPI, submitAPI)
 ├── assets/       Logo and images
 ├── components/   Reusable UI parts (Header, Nav, BookingForm, FormField, ...)
-├── data/         Static content (navigation links, specials, testimonials)
+├── data/         Static content (navigation links, menu, restaurant details, testimonials)
 ├── hooks/        Custom hooks (usePageTitle)
 ├── pages/        One component per route (HomePage, BookingPage, ...)
 ├── utils/        Booking logic: validation, available times, storage, dates
@@ -166,7 +170,7 @@ The styling follows the Little Lemon style guide:
 
 - **Colours**: primary green `#495E57`, yellow `#F4CE14`, salmon `#EE9972`, peach `#FBDABB`, light grey `#EDEFEE`, dark grey `#333333`
 - **Fonts**: Markazi Text for titles, Karla for body text
-- **Breakpoints**: the layout uses a fluid grid. The menu collapses below 860px, and the hero and About sections switch to two columns from 768px.
+- **Breakpoints**: the layout uses a fluid grid. The navigation collapses below 860px, and the hero and About sections switch to two columns from 768px.
 
 > **Images:** the files in `src/assets/` are simple placeholder illustrations. Replace them with the official course images (keep the same file names) to match the Figma design exactly.
 
@@ -182,7 +186,32 @@ The styling follows the Little Lemon style guide:
 | --------------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------------- |
 | ![Confirmation](docs/screenshots/confirmation.png)        | ![Mobile home](docs/screenshots/home-mobile.png)   | ![Mobile booking](docs/screenshots/booking-mobile.png)   |
 
-More screenshots, including tablet and the mobile menu, are in [`docs/screenshots`](docs/screenshots).
+| Menu page                                          | Contact page                                             |
+| -------------------------------------------------- | -------------------------------------------------------- |
+| ![Menu](docs/screenshots/menu-desktop.png)         | ![Contact](docs/screenshots/contact-desktop.png)         |
+
+More screenshots, including tablet sizes, are in [`docs/screenshots`](docs/screenshots).
+
+---
+
+## Pushing to GitHub
+
+1. Create a new, empty repository on GitHub called `little-lemon-capstone` (do not add a README).
+2. In the project folder, run:
+
+   ```bash
+   git remote add origin https://github.com/<your-username>/little-lemon-capstone.git
+   git push -u origin main
+   ```
+
+In VS Code you can also open the **Source Control** panel and choose **Publish to GitHub**.
+
+## Deployment
+
+`npm run build` creates a static site in the `dist` folder that any static host can serve.
+
+- **Netlify or Vercel**: import the GitHub repository. Build command: `npm run build`. Output folder: `dist`.
+- This app uses client-side routing, so the host must send every address to `index.html`. `public/_redirects` already does this for Netlify, and `vercel.json` does it for Vercel.
 
 ---
 

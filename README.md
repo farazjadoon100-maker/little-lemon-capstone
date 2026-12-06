@@ -50,7 +50,7 @@ Built as the capstone project for the Meta Front-End Developer course.
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/<your-username>/little-lemon-capstone.git
+   git clone https://github.com/farazjadoon100-maker/little-lemon-capstone.git
    cd little-lemon-capstone
    ```
 
@@ -194,18 +194,6 @@ More screenshots, including tablet sizes, are in [`docs/screenshots`](docs/scree
 
 ---
 
-## Pushing to GitHub
-
-1. Create a new, empty repository on GitHub called `little-lemon-capstone` (do not add a README).
-2. In the project folder, run:
-
-   ```bash
-   git remote add origin https://github.com/<your-username>/little-lemon-capstone.git
-   git push -u origin main
-   ```
-
-In VS Code you can also open the **Source Control** panel and choose **Publish to GitHub**.
-
 ## Deployment
 
 `npm run build` creates a static site in the `dist` folder that any static host can serve.
@@ -214,6 +202,11 @@ In VS Code you can also open the **Source Control** panel and choose **Publish t
 - This app uses client-side routing, so the host must send every address to `index.html`. `public/_redirects` already does this for Netlify, and `vercel.json` does it for Vercel.
 
 ---
+
+## Author
+
+Faraz Ahmed, BS Software Engineering student at NUML, Rawalpindi.
+GitHub: [farazjadoon100-maker](https://github.com/farazjadoon100-maker)
 
 ## License
 
